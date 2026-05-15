@@ -298,8 +298,17 @@ async def top_all(ctx):
 
 @bot.command(name="топвойс")
 async def top_voice(ctx):
+    live_data = data["voice"]["all_time"].copy()
+    now = datetime.now(timezone.utc)
+
+    for uid, join_time in voice_join_times.items():
+        uid_str = str(uid)
+        elapsed = (now - join_time).total_seconds()
+
+        live_data[uid_str] = live_data.get(uid_str, 0) + elapsed
+
     ranking = sorted(
-        data["voice"]["all_time"].items(),
+        live_data.items(),
         key=lambda x: x[1],
         reverse=True
     )
@@ -307,8 +316,17 @@ async def top_voice(ctx):
     if not ranking:
         return await ctx.send("Нет данных")
 
-    view = LeaderboardView(ctx, ranking, "Топ войс", mode="voice")
-    await ctx.send(embed=view.make_embed(), view=view)
+    view = LeaderboardView(
+        ctx,
+        ranking,
+        "Топ войс",
+        mode="voice"
+    )
+
+    await ctx.send(
+        embed=view.make_embed(),
+        view=view
+    )
 
 @bot.command(name="стата")
 async def stats(ctx):
