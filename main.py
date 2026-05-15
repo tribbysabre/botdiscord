@@ -11,7 +11,7 @@ from flask import Flask
 PREFIX = "."
 DATA_FILE = "data.json"
 MOSCOW_TZ = timezone(timedelta(hours=3))
-ACCENT_COLOR = 0x8B5CF6
+ACCENT_COLOR = 0xFCFCFC
 
 # Flask
 
